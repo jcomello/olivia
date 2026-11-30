@@ -2,5 +2,18 @@
 name = "olivia"
 version = "0.1.0"
 edition = "2024"
+authors = ["João Mello <joao.mello@a-nobody.dev>"]
+license = "GPL-3.0"
+description = "Describe all packages you need to install with your package managers"
+readme = "README.md"
+# homepage = "https://github.com/jcomello/olivia"
+# repository = "https://github.com/jcomello/olivia"
+keywords = ["cli", "package managers"]
+categories = ["command-line-utilities"]
 
 [dependencies]
+anyhow = "1.0.104"
+clap = { version = "4.6.6", features = ["color", "help", "std", "suggestions", "usage", "derive"] }
+dirs = "7.0.0"
+serde = { version = "1.0.229", features = [ "derive" ] }
+toml = "1.1.6"
