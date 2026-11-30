@@ -1,26 +1,27 @@
 use anyhow::anyhow;
 use clap::{Args, Parser, Subcommand};
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 use std::fs::File;
 use std::io::Write;
+use indoc::indoc;
 
-#[derive(Deserialize, Serialize, Debug)]
-struct Config {
-    title: String,
-    package_manager: PackageManager,
-}
+// #[derive(Deserialize, Serialize, Debug)]
+// struct Config {
+//     title: String,
+//     package_manager: PackageManager,
+// }
 
-#[derive(Deserialize, Serialize, Debug)]
-struct PackageManager {
-    name: String,
-    packages: Vec<Package>,
-}
+// #[derive(Deserialize, Serialize, Debug)]
+// struct PackageManager {
+//     name: String,
+//     packages: Vec<Package>,
+// }
 
-#[derive(Deserialize, Serialize, Debug)]
-struct Package {
-    name: String,
-    version: String,
-}
+// #[derive(Deserialize, Serialize, Debug)]
+// struct Package {
+//     name: String,
+//     version: String,
+// }
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -73,16 +74,12 @@ impl Cli {
         let config_file_path = format!("{path}/olivia_config.toml");
         let mut config_file = File::create(config_file_path)?;
 
-        let config = Config {
-            title: String::from("Olivia Config"),
-            package_manager: PackageManager {
-                name: String::from("Zypper"),
-                packages: vec![],
-            },
-        };
-        let file_content = toml::to_string_pretty(&config)?;
+        let config_content = indoc! {"
+            title = \"Olivia Config\"
 
-        let _ = config_file.write_all(file_content.as_bytes())?;
+            [Zypper]
+        "};
+        config_file.write_all(config_content.as_bytes())?;
 
         Ok(())
     }
