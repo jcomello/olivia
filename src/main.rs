@@ -62,7 +62,6 @@ impl Cli {
             Some(config_path) => {
                 let config_file_path = format!("{config_path}/olivia");
 
-                println!("{:?}", config_file_path);
                 let _ = Self::setup_configs_file(config_file_path);
                 Ok(())
             }
@@ -73,7 +72,7 @@ impl Cli {
                         .into_string()
                         .expect("Something happeneds retrieving the config dir");
 
-                    let config_file_path = format!("{config_directory}/olivia/config.toml");
+                    let config_file_path = format!("{config_directory}/olivia/");
                     let _ = Self::setup_configs_file(config_file_path);
                     Ok(())
                 }
