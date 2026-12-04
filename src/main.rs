@@ -7,6 +7,7 @@ use std::fs;
 use std::fs::File;
 use std::io::Write;
 use std::path::Path;
+use std::process::Command;
 
 #[derive(Debug, Deserialize)]
 struct Config {
@@ -78,7 +79,13 @@ impl Cli {
         let contents = fs::read_to_string(config_path).unwrap();
 
         let config: Config = toml::from_str(&contents)?;
-        println!(" ========== {:?}", config);
+
+        // let status = Command::new("sudo")
+        //     .arg("zypper")
+        //     .arg("in")
+        //     .arg("package1 package2")
+        //     .status()
+        //     .expect("failed install packages");
 
         Ok(())
     }
